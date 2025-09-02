@@ -1,8 +1,6 @@
 import csv
-import random
 import math
 import matplotlib.pyplot as plt
-random.seed(5)
 
 # Load dataset from csv file
 def load_csv(filename):
@@ -29,9 +27,8 @@ def predict(inputs, weights):
 def train_slp(train_data, test_data, lr=0.1, epochs=1):
     n_feats = len(train_data[0])-1
     
-    # inisialisasi bobot random
-    weights = [random.uniform(-0.5, 0.5) for _ in range(n_feats+1)] # bias + weights
-    # weights = [0.5 for _ in range(n_feats+1)] 
+    # inisialisasi bobot 0.5
+    weights = [0.5 for _ in range(n_feats+1)] 
     
     train_loss, train_acc = [], []
     val_loss, val_acc = [], []
